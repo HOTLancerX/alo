@@ -33,17 +33,18 @@ export interface NewsColors {
 
 // ─── Shared header ──────────────────────────────────────────────────────────
 
+import Link from "next/link";
+
 interface NewsHeaderProps {
     title:      string;
     tabs:       Tab[];
     activeId:   string;
     onTabChange: (id: string) => void;
+    showLink:   boolean;
     colors?:    NewsColors;
 }
 
-export function NewsHeader({ title, tabs, activeId, onTabChange, colors = {} }: NewsHeaderProps) {
-    if (!title) return null;
-
+export function NewsHeader({ title, tabs, activeId, onTabChange, showLink, colors = {} }: NewsHeaderProps) {
     const showTabs        = tabs.length > 1;
     const activeColor     = colors.active     || "#6366f1";
     const activeTextColor = colors.activeText || "#ffffff";
@@ -56,7 +57,7 @@ export function NewsHeader({ title, tabs, activeId, onTabChange, colors = {} }: 
             <h2 className="text-xl font-bold shrink-0" style={titleColor ? { color: titleColor } : undefined}>
                 {title}
             </h2>
-            {showTabs && (
+            {showTabs ? (
                 <div className="flex flex-wrap gap-2">
                     {tabs.map((tab) => {
                         const isActive = activeId === tab._id;
@@ -75,6 +76,15 @@ export function NewsHeader({ title, tabs, activeId, onTabChange, colors = {} }: 
                         );
                     })}
                 </div>
+            ) : (
+                showLink && (
+                    <Link
+                        href={tabs[0]?.url || "/"}
+                        className="text-xs font-semibold text-indigo-500 hover:text-indigo-700 transition-colors no-underline shrink-0"
+                    >
+                        {tabs[0]?.title || "View All"}
+                    </Link>
+                )
             )}
         </div>
     );
@@ -87,19 +97,27 @@ export interface NewsTabsProps {
     tabs:            Tab[];
     postsByCategory: Record<string, TabPost[]>;
     colors?:         NewsColors;
+    showLink:        boolean;
     renderPosts:     (posts: TabPost[]) => React.ReactNode;
 }
 
-export default function NewsTabs({ title, tabs, postsByCategory, colors = {}, renderPosts }: NewsTabsProps) {
+export default function NewsTabs({ title, tabs, postsByCategory, colors = {}, showLink, renderPosts }: NewsTabsProps) {
     const [activeId, setActiveId] = useState<string>(tabs[0]?._id ?? "");
-
-    if (!title) return null;
 
     const posts = postsByCategory[activeId] ?? [];
 
     return (
         <div className="w-full">
-            <NewsHeader title={title} tabs={tabs} activeId={activeId} onTabChange={setActiveId} colors={colors} />
+            {title && (
+                <NewsHeader
+                    title={title}
+                    tabs={tabs}
+                    activeId={activeId}
+                    onTabChange={setActiveId}
+                    showLink={showLink}
+                    colors={colors}
+                />
+            )}
             {posts.length === 0 ? (
                 <div className="py-8 text-center text-sm text-gray-400">No posts found.</div>
             ) : (

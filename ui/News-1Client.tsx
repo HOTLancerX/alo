@@ -23,13 +23,14 @@ interface ApiPost {
     info: { image: string; excerpt: string };
 }
 
-export default function News1Client({ title, categoryIds, limit, style, showCategory, showDate, colors }: {
+export default function News1Client({ title, categoryIds, limit, style, showCategory, showDate, showLink, colors }: {
     title: string;
     categoryIds: string[];
     limit: number;
     style: number;
     showCategory: string;
     showDate: string;
+    showLink: string;
     colors?: NewsColors;
 }) {
     const [tabs, setTabs] = useState<Tab[]>([]);
@@ -77,23 +78,15 @@ export default function News1Client({ title, categoryIds, limit, style, showCate
         );
     }
 
-    if (!title) {
         return (
-            <div className="flex flex-col items-center justify-center py-8 gap-2 text-gray-400 border-2 border-dashed border-gray-200 rounded-lg">
-                <Icon icon="solar:newspaper-bold" width={28} className="opacity-40" />
-                <p className="text-xs">Set a section title to display this element.</p>
-            </div>
+            <Style1
+                title={title}
+                tabs={tabs}
+                postsByCategory={postsByCategory}
+                colors={colors}
+                showCategory={String(showCategory) !== "false"}
+                showDate={String(showDate) !== "false"}
+                showLink={String(showLink) !== "false"}
+            />
         );
-    }
-
-    return (
-        <Style1
-            title={title}
-            tabs={tabs}
-            postsByCategory={postsByCategory}
-            colors={colors}
-            showCategory={String(showCategory) !== "false"}
-            showDate={String(showDate) !== "false"}
-        />
-    );
 }

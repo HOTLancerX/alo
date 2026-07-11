@@ -22,6 +22,7 @@ export interface News1Props {
     style?:      number;
     showCategory?: string;
     showDate?:     string;
+    showLink?:     string;
     colors?:     NewsColors;
 }
 
@@ -111,8 +112,7 @@ async function fetchData(props: Pick<News1Props, "categoryIds" | "limit">) {
 
 // ─── Main ───────────────────────────────────────────────────────────────────
 
-export default async function News1({ title, categoryIds, limit, style = 1, showCategory = "true", showDate = "true", colors }: News1Props) {
-    if (!title) return null;
+export default async function News1({ title, categoryIds, limit, style = 1, showCategory = "true", showDate = "true", showLink = "true", colors }: News1Props) {
     const { tabs, postsByCategory } = await fetchData({ categoryIds, limit });
 
     return (
@@ -123,6 +123,7 @@ export default async function News1({ title, categoryIds, limit, style = 1, show
             colors={colors}
             showCategory={String(showCategory) !== "false"}
             showDate={String(showDate) !== "false"}
+            showLink={String(showLink) !== "false"}
         />
     );
 }

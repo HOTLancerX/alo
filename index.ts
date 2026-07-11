@@ -9,8 +9,16 @@
  * NO server-only / Mongoose imports here — server hooks live in serverHooks.ts.
  */
 
-import { addHook, addBuilderElement, type PluginMeta } from "@/hook";
+import { addBuilderElement, type PluginMeta } from "@/hook";
 import news1Element from "./elements/News-1";
+import news2Element from "./elements/News-2";
+import news3Element from "./elements/News-3";
+import news4Element from "./elements/News-4";
+import news5Element from "./elements/News-5";
+import news6Element from "./elements/News-6";
+import news7Element from "./elements/News-7";
+import news8Element from "./elements/News-8";
+
 
 export const PLUGINS: PluginMeta = {
     nx:          "com.system.alo",
@@ -25,4 +33,11 @@ export const PLUGINS: PluginMeta = {
 
 export function register() {
     addBuilderElement(news1Element, PLUGINS.nx);
+    addBuilderElement(news2Element, PLUGINS.nx);
+    addBuilderElement(news3Element, PLUGINS.nx);
+    addBuilderElement(news4Element, PLUGINS.nx);
+    addBuilderElement(news5Element, PLUGINS.nx);
+    addBuilderElement(news6Element, PLUGINS.nx);
+    addBuilderElement(news7Element, PLUGINS.nx);
+    addBuilderElement(news8Element, PLUGINS.nx);
 }

@@ -118,7 +118,7 @@ const news1Element = {
     type:     "news-1",
     category: "News",
     label:    "News 1",
-    icon:     "solar:newspaper-bold",
+    icon:     "solar:sun-broken",
 
     schema: {
         content: {
@@ -128,6 +128,7 @@ const news1Element = {
             limit:       6,
             showCategory: "true",
             showDate:     "true",
+            showLink:     "true",
         },
         style: {
             titleColor:          "",
@@ -200,6 +201,15 @@ const news1Element = {
                     render:     (value: any, onChange: any) => (
                         <Section label="Display">
                             <Toggle label="Show Date" value={value !== "false"} onChange={(v: boolean) => onChange(v ? "true" : "false")} />
+                        </Section>
+                    ),
+                },
+                {
+                    name:       "showLink",
+                    responsive: false,
+                    render:     (value: any, onChange: any) => (
+                        <Section label="Display">
+                            <Toggle label="Show Link" value={value !== "false"} onChange={(v: boolean) => onChange(v ? "true" : "false")} />
                         </Section>
                     ),
                 },
@@ -350,6 +360,7 @@ const news1Element = {
                 style={c.style       ?? 1}
                 showCategory={c.showCategory ?? "true"}
                 showDate={c.showDate ?? "true"}
+                showLink={c.showLink ?? "true"}
                 colors={{
                     active:       s.activeTabColor       || "#6366f1",
                     activeText:   s.activeTabTextColor   || "#ffffff",

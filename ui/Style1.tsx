@@ -94,15 +94,17 @@ export interface Style1Props {
     colors?:         NewsColors;
     showCategory:    boolean;
     showDate:        boolean;
+    showLink:        boolean;
 }
 
-export default function Style1({ title, tabs, postsByCategory, colors, showCategory, showDate }: Style1Props) {
+export default function Style1({ title, tabs, postsByCategory, colors, showCategory, showDate, showLink }: Style1Props) {
     return (
         <NewsTabs
             title={title}
             tabs={tabs}
             postsByCategory={postsByCategory}
             colors={colors}
+            showLink={showLink}
             renderPosts={(posts) => <PostGrid posts={posts} showCategory={showCategory} showDate={showDate} />}
         />
     );
