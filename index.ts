@@ -27,7 +27,7 @@ export const PLUGINS: PluginMeta = {
     description: "Alo news cards and category layouts with dynamic style selection.",
     author:      "System",
     path:        "https://github.com/HOTLancerX/alo.git",
-    icon:        "solar:newspaper-bold",
+    icon:        "solar:sun-broken",
     color:       "from-emerald-500 to-teal-600",
 };
 
