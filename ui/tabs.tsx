@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 
 // ─── Shared types (used by all layouts) ─────────────────────────────────────
 
@@ -33,19 +34,23 @@ export interface NewsColors {
 
 // ─── Shared header ──────────────────────────────────────────────────────────
 
-import Link from "next/link";
-
 interface NewsHeaderProps {
-    title:      string;
-    tabs:       Tab[];
+    title?:     string;
+    tabs?:      Tab[];
     activeId:   string;
     onTabChange: (id: string) => void;
-    showLink:   boolean;
+    showLink?:  boolean;
     colors?:    NewsColors;
 }
 
-export function NewsHeader({ title, tabs, activeId, onTabChange, showLink, colors = {} }: NewsHeaderProps) {
-    const showTabs        = tabs.length > 1;
+export function NewsHeader({ title = "", tabs = [], activeId, onTabChange, showLink = true, colors = {} }: NewsHeaderProps) {
+    const hasTitle        = Boolean(title && title.trim().length > 0);
+    const showTabs        = tabs && tabs.length >= 2;
+
+    if (!hasTitle && !showTabs) {
+        return null;
+    }
+
     const activeColor     = colors.active     || "#6366f1";
     const activeTextColor = colors.activeText || "#ffffff";
     const inactiveColor   = colors.inactive   || undefined;
@@ -54,9 +59,11 @@ export function NewsHeader({ title, tabs, activeId, onTabChange, showLink, color
 
     return (
         <div className={`flex items-center justify-between gap-4 mb-5 ${showTabs ? "border-b border-gray-100 pb-3" : ""}`}>
-            <h2 className="text-xl font-bold shrink-0" style={titleColor ? { color: titleColor } : undefined}>
-                {title}
-            </h2>
+            {hasTitle && (
+                <h2 className="text-xl font-bold shrink-0" style={titleColor ? { color: titleColor } : undefined}>
+                    {title}
+                </h2>
+            )}
             {showTabs ? (
                 <div className="flex flex-wrap gap-2">
                     {tabs.map((tab) => {
@@ -93,31 +100,29 @@ export function NewsHeader({ title, tabs, activeId, onTabChange, showLink, color
 // ─── Tabs wrapper (renders header + delegates to layout) ────────────────────
 
 export interface NewsTabsProps {
-    title:           string;
-    tabs:            Tab[];
+    title?:          string;
+    tabs?:           Tab[];
     postsByCategory: Record<string, TabPost[]>;
     colors?:         NewsColors;
-    showLink:        boolean;
+    showLink?:       boolean;
     renderPosts:     (posts: TabPost[]) => React.ReactNode;
 }
 
-export default function NewsTabs({ title, tabs, postsByCategory, colors = {}, showLink, renderPosts }: NewsTabsProps) {
+export default function NewsTabs({ title = "", tabs = [], postsByCategory, colors = {}, showLink = true, renderPosts }: NewsTabsProps) {
     const [activeId, setActiveId] = useState<string>(tabs[0]?._id ?? "");
 
     const posts = postsByCategory[activeId] ?? [];
 
     return (
         <div className="w-full">
-            {title && (
-                <NewsHeader
-                    title={title}
-                    tabs={tabs}
-                    activeId={activeId}
-                    onTabChange={setActiveId}
-                    showLink={showLink}
-                    colors={colors}
-                />
-            )}
+            <NewsHeader
+                title={title}
+                tabs={tabs}
+                activeId={activeId}
+                onTabChange={setActiveId}
+                showLink={showLink}
+                colors={colors}
+            />
             {posts.length === 0 ? (
                 <div className="py-8 text-center text-sm text-gray-400">No posts found.</div>
             ) : (

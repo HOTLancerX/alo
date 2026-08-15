@@ -21,14 +21,14 @@ import news8Element from "./elements/News-8";
 
 
 export const PLUGINS: PluginMeta = {
-    nx:          "com.system.alo",
-    name:        "alo",
-    version:     "1.0.0",
+    nx: "alo",
+    name: "alo",
+    version: "1.0.0",
     description: "Alo news cards and category layouts with dynamic style selection.",
-    author:      "System",
-    path:        "https://github.com/HOTLancerX/alo.git",
-    icon:        "solar:sun-broken",
-    color:       "from-emerald-500 to-teal-600",
+    author: "System",
+    path: "https://github.com/HOTLancerX/alo.git",
+    icon: "solar:sun-broken",
+    color: "from-emerald-500 to-teal-600",
 };
 
 export function register() {
